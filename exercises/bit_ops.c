@@ -21,31 +21,30 @@
 
 uint32_t set_bit(uint32_t value, uint32_t position)
 {
-    // TODO
-    (void)position;
-    return value;
+    uint32_t mask = 1u << position;
+    return value | mask;
 }
 
 uint32_t clear_bit(uint32_t value, uint32_t position)
 {
-    // TODO
-    (void)position;
-    return value;
+    uint32_t mask = ~(1u << position);
+    return value & mask;
 }
 
 uint32_t toggle_bit(uint32_t value, uint32_t position)
 {
-    // TODO
-    (void)position;
-    return value;
+    // value = 0xA5A5A5A5, position = 1
+    uint32_t mask = 1u << position; // 0x00000002, last digit: 0001 -> 0010
+    // before: 0xA5A5A5A5, last digit 5 (0101)
+    // flip:   0x00000002, last digit 2 (0010)
+    // after:  0xA5A5A5A7, last digit 7 (0111)
+    return value ^ mask;
 }
 
 bool test_bit(uint32_t value, uint32_t position)
 {
-    // TODO
-    (void)value;
-    (void)position;
-    return false;
+    uint32_t mask = 1u << position;
+    return value & mask;
 }
 
 static void check_set_bit(void)
