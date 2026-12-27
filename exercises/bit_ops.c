@@ -19,15 +19,27 @@
 #include <stdint.h>
 #include <stdio.h>
 
+// STM32_Programmer_CLI -c port=SWD -w build/Debug/Personal_Embedded.elf -v -rst
+
 uint32_t set_bit(uint32_t value, uint32_t position)
 {
-    uint32_t mask = 1u << position;
+    // value = 0xA5A5A5A5, position = 1
+    uint32_t mask = 1u << position; // 0x00000002, last digit: 0001 -> 0010
+    // OR: a 1 in the mask makes the bit 1, a 0 leaves it alone
+    // before: 0xA5A5A5A5, last digit 5 (0101)
+    // mask:   0x00000002, last digit 2 (0010)
+    // after:  0xA5A5A5A7, last digit 7 (0111)
     return value | mask;
 }
 
 uint32_t clear_bit(uint32_t value, uint32_t position)
 {
-    uint32_t mask = ~(1u << position);
+    // value = 0xA5A5A5A5, position = 2
+    uint32_t mask = ~(1u << position); // 0xFFFFFFFB, last digit: 0100 -> 1011 (~ flips every bit)
+    // AND: a 0 in the mask makes the bit 0, a 1 leaves it alone
+    // before: 0xA5A5A5A5, last digit 5 (0101)
+    // mask:   0xFFFFFFFB, last digit B (1011)
+    // after:  0xA5A5A5A1, last digit 1 (0001)
     return value & mask;
 }
 
